@@ -26,7 +26,7 @@ export class EventsService {
         private readonly verificationRequestService: VerificationRequestService,
         private readonly sentenceService: SentenceService,
         private readonly topicService: TopicService,
-    ) {}
+    ) { }
 
     /**
      * Creates a new event, processes associated topics, and generates a data hash.
@@ -95,15 +95,17 @@ export class EventsService {
                 throw new BadRequestException(`Invalid event ID format: ${id}`);
             }
 
-            const updateData = { ...updateEventDto };
+            const { mainTopic, filterTopics, ...otherFields } = updateEventDto;
 
-            if (updateEventDto.mainTopic) {
-                updateData.mainTopic = await this.topicService.findOrCreateTopic(updateEventDto.mainTopic);
+            const updateData: Partial<Event> = { ...otherFields };
+
+            if (mainTopic) {
+                updateData.mainTopic = await this.topicService.findOrCreateTopic(mainTopic);
             }
 
-            if (updateEventDto.filterTopics !== undefined) {
+            if (filterTopics !== undefined) {
                 const uniqueTopics = Array.from(
-                    new Map(updateEventDto.filterTopics.map(topic => [topic.name, topic])).values()
+                    new Map(filterTopics.map(topic => [topic.name, topic])).values()
                 );
 
                 updateData.filterTopics = await Promise.all(
