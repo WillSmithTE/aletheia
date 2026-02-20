@@ -87,11 +87,13 @@ export class ReviewTaskController {
     @Post("api/reviewtask")
     @Header("Cache-Control", "no-cache")
     async create(@Body() createReviewTask: CreateReviewTaskDTO) {
-        const validateCaptcha = await this.captchaService.validate(
-            createReviewTask.recaptcha
-        );
-        if (!validateCaptcha) {
-            throw new Error("Error validating captcha");
+        if (createReviewTask.recaptcha) {
+            const validateCaptcha = await this.captchaService.validate(
+                createReviewTask.recaptcha
+            );
+            if (!validateCaptcha) {
+                throw new Error("Error validating captcha");
+            }
         }
         return this.reviewTaskService.create(createReviewTask);
     }
