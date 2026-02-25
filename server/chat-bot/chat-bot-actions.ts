@@ -6,7 +6,7 @@ interface VerificationRequestEvent extends EventObject {
 }
 
 interface AdditionalInfoEvent extends EventObject {
-    AdditionalInfo: string;
+    additionalInfo: string;
 }
 
 interface EmailEvent extends EventObject {
@@ -94,7 +94,7 @@ export const saveVerificationRequest = assign<
 });
 
 export const saveAdditionalInfo = assign<ChatBotContext, AdditionalInfoEvent>({
-    additionalInfo: (context, event) => event.AdditionalInfo,
+    additionalInfo: (context, event) => event.additionalInfo,
 });
 
 export const saveEmptyAdditionalInfo = assign<ChatBotContext>({
